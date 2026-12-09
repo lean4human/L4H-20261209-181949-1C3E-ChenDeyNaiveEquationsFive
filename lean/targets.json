@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181949-1C3E-ChenDeyNaiveEquationsFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A=(a_{ij})$ be a real $5\\times5$ doubly stochastic matrix. Suppose that for every pair $1\\le i<j\\le 5$ there exist signs $\\varepsilon_k\\in\\{-1,1\\}$ for $1\\le k\\le5$ such that\n$$\n\\sum_{k=1}^{5}\\varepsilon_k\\sqrt{a_{ki}a_{kj}}=0,\n$$\nand there exist signs $\\eta_k\\in\\{-1,1\\}$ for $1\\le k\\le5$ such that\n$$\n\\sum_{k=1}^{5}\\eta_k\\sqrt{a_{ik}a_{jk}}=0.\n$$\nThese are the naive column and row equations $C_{i,j}=0$ and $R_{i,j}=0$ in their signed radical form. The signs can be chosen independently for each equation and each pair.\n\nMust every such $A$ be orthostochastic? That is, must there be a single real orthogonal matrix $U=(u_{ij})$ such that $a_{ij}=u_{ij}^{\\,2}$ for all $i,j$?",
+          "title": "Chen–Dey Question 5 on the naive orthostochastic equations at order five",
+          "value": "The question asks whether separate sign choices certifying pairwise orthogonality suffice to construct one orthogonal matrix whose entrywise square is the given doubly stochastic matrix."
+        },
+        "zh": {
+          "statement": "设 $A=(a_{ij})$ 是实 $5\\times5$ 双随机矩阵。假设对每一对 $1\\le i<j\\le 5$，都存在符号 $\\varepsilon_k\\in\\{-1,1\\}$（$1\\le k\\le5$），使得\n$$\n\\sum_{k=1}^{5}\\varepsilon_k\\sqrt{a_{ki}a_{kj}}=0,\n$$\n并且存在符号 $\\eta_k\\in\\{-1,1\\}$（$1\\le k\\le5$），使得\n$$\n\\sum_{k=1}^{5}\\eta_k\\sqrt{a_{ik}a_{jk}}=0.\n$$\n这分别是朴素列方程 $C_{i,j}=0$ 和朴素行方程 $R_{i,j}=0$ 的带符号根式表述。每个方程、每一对指标的符号均可独立选取。\n\n每个这样的 $A$ 是否必为正交随机矩阵？也就是说，是否一定存在同一个实正交矩阵 $U=(u_{ij})$，使得对所有 $i,j$ 都有 $a_{ij}=u_{ij}^{\\,2}$？",
+          "title": "Chen–Dey 第 5 问的五阶情形：正交随机矩阵的朴素方程",
+          "value": "这个问题考察分别为各行对、各列对选取的正交符号，是否足以把给定的双随机矩阵表示为同一个正交矩阵的逐项平方。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Justin Chen",
+          "Papri Dey"
+        ],
+        "locator": "§3, Question 5, p. 4 (cf. [7], Remark 3.4), restricted to n = 5 as stated in the last paragraph of §5, p. 7.",
+        "path": "README.md",
+        "prior_credit": "Justin Chen and Papri Dey state Question 5 and record the order-five case as open in §5. Their Proposition 6 handles orders at least six. TrureTuring later supplies a formal refutation of the order-five case in the fixed Lean declaration cited below.",
+        "revision": "c387cc14aa4082bd20e630ece6a4123676bbe3ff",
+        "sha256": "1ddb1e51d87d9bddea0dd66693ff1294df94ac67f9fd373a8a802755d864fa9a"
+      },
+      "state": "preparing",
+      "target_digest": "0afa745385d32b12f2c63b1f386261f7350e7c2c2beb9596b0593536e12a7966"
+    }
+  }
 }
