@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A=(a_{ij})$ be a real $5\\times5$ doubly stochastic matrix.",
+      "id": "five-real-matrices",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ A : Matrix (Fin 5) (Fin 5) ℝ,\n    A ∈ doublyStochastic ℝ (Fin 5) →\n    ChenDeyNaiveFive.SatisfiesNaive A →\n    ChenDeyNaiveFive.IsOrthostochastic A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Doubly stochastic means that every entry is nonnegative and every row and column sums to one.",
+      "id": "birkhoff-membership",
+      "lean_fragment": "A ∈ doublyStochastic ℝ (Fin 5) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that for every pair $1\\le i<j\\le 5$ there exist signs $\\varepsilon_k\\in\\{-1,1\\}$ for $1\\le k\\le5$ such that\n$$\n\\sum_{k=1}^{5}\\varepsilon_k\\sqrt{a_{ki}a_{kj}}=0,\n$$",
+      "id": "column-conditions",
+      "lean_fragment": "def ChenDeyNaiveFive.ColumnNaive {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (i j : Fin n) : Prop :=\n  ∃ ε : Fin n → ℝ, (∀ k, ε k = 1 ∨ ε k = -1) ∧\n    ∑ k, ε k * Real.sqrt (A k i * A k j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and there exist signs $\\eta_k\\in\\{-1,1\\}$ for $1\\le k\\le5$ such that\n$$\n\\sum_{k=1}^{5}\\eta_k\\sqrt{a_{ik}a_{jk}}=0.\n$$",
+      "id": "row-conditions",
+      "lean_fragment": "def ChenDeyNaiveFive.RowNaive {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (i j : Fin n) : Prop :=\n  ∃ ε : Fin n → ℝ, (∀ k, ε k = 1 ∨ ε k = -1) ∧\n    ∑ k, ε k * Real.sqrt (A i k * A j k) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The signs can be chosen independently for each equation and each pair.",
+      "id": "independent-signs-for-all-pairs",
+      "lean_fragment": "def ChenDeyNaiveFive.SatisfiesNaive {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ i j : Fin n, i < j →\n    ChenDeyNaiveFive.ColumnNaive A i j ∧ ChenDeyNaiveFive.RowNaive A i j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must every such $A$ be orthostochastic? That is, must there be a single real orthogonal matrix $U=(u_{ij})$ such that $a_{ij}=u_{ij}^{\\,2}$ for all $i,j$?",
+      "id": "single-orthogonal-lift",
+      "lean_fragment": "def ChenDeyNaiveFive.IsOrthostochastic {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∃ U ∈ Matrix.orthogonalGroup (Fin n) ℝ, A = Matrix.of (fun i j => U i j ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c387cc14aa4082bd20e630ece6a4123676bbe3ff",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses the affirmative order-five implication for every real doubly stochastic matrix. It represents the twenty naive conditions by independent signed radical sums.",
+      "credit": "Justin Chen and Papri Dey ask Question 5 and identify order five as open in arXiv:2001.10691v1. They cite Chterental and Đoković, Remark 3.4. TrureTuring later formalizes an order-five counterexample in the fixed declaration ChenDeyNaiveEquationsFive.result.",
+      "motivation": "On the Birkhoff polytope, the naive equations give certificates for the orthogonality of pairs after signing square roots. Question 5 asks whether those local certificates force a common lift.",
+      "statement": "Let $A=(a_{ij})$ be a real $5\\times5$ doubly stochastic matrix. Suppose that for every pair $1\\le i<j\\le 5$ there exist signs $\\varepsilon_k\\in\\{-1,1\\}$ for $1\\le k\\le5$ such that\n$$\n\\sum_{k=1}^{5}\\varepsilon_k\\sqrt{a_{ki}a_{kj}}=0,\n$$\nand there exist signs $\\eta_k\\in\\{-1,1\\}$ for $1\\le k\\le5$ such that\n$$\n\\sum_{k=1}^{5}\\eta_k\\sqrt{a_{ik}a_{jk}}=0.\n$$\nThese are the naive column and row equations $C_{i,j}=0$ and $R_{i,j}=0$ in their signed radical form. The signs can be chosen independently for each equation and each pair.\n\nMust every such $A$ be orthostochastic? That is, must there be a single real orthogonal matrix $U=(u_{ij})$ such that $a_{ij}=u_{ij}^{\\,2}$ for all $i,j$?",
+      "title": "Chen–Dey Question 5 on the naive orthostochastic equations at order five"
+    },
+    "zh": {
+      "contribution": "冻结命题表述五阶情形的肯定命题。任意实五阶双随机矩阵若满足二十条朴素条件，就存在实正交提升。每条条件均写为可独立选符号的根式等式。",
+      "credit": "Justin Chen 和 Papri Dey 在 arXiv:2001.10691v1 提出第 5 问，在结语列出五阶情形，并参见 Chterental 与 Đoković 的 Remark 3.4。TrureTuring 后来在固定声明 ChenDeyNaiveEquationsFive.result 中给出五阶形式化反例。",
+      "motivation": "朴素方程分别为 Birkhoff 多面体中矩阵的各对行、各对列提供局部符号条件。第 5 问考察这些条件能否保证同一个实正交提升。",
+      "statement": "设 $A=(a_{ij})$ 是实 $5\\times5$ 双随机矩阵。假设对每一对 $1\\le i<j\\le 5$，都存在符号 $\\varepsilon_k\\in\\{-1,1\\}$（$1\\le k\\le5$），使得\n$$\n\\sum_{k=1}^{5}\\varepsilon_k\\sqrt{a_{ki}a_{kj}}=0,\n$$\n并且存在符号 $\\eta_k\\in\\{-1,1\\}$（$1\\le k\\le5$），使得\n$$\n\\sum_{k=1}^{5}\\eta_k\\sqrt{a_{ik}a_{jk}}=0.\n$$\n这分别是朴素列方程 $C_{i,j}=0$ 和朴素行方程 $R_{i,j}=0$ 的带符号根式表述。每个方程、每一对指标的符号均可独立选取。\n\n每个这样的 $A$ 是否必为正交随机矩阵？也就是说，是否一定存在同一个实正交矩阵 $U=(u_{ij})$，使得对所有 $i,j$ 都有 $a_{ij}=u_{ij}^{\\,2}$？",
+      "title": "Chen–Dey 第 5 问的五阶情形：正交随机矩阵的朴素方程"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181949-1C3E-ChenDeyNaiveEquationsFive",
+  "review_scope": {
+    "boundary_cases": "Zeros and the boundary of the Birkhoff polytope are allowed. A zero term works with either sign, and matrix equality tests diagonal entries as well as entries off the diagonal.",
+    "correspondence": {
+      "conclusion": "There exists one real orthogonal matrix U such that the square of every entry of U equals the corresponding entry of A.",
+      "correspondence": "Translate indices from 1–5 to Fin 5. On nonnegative inputs the product of the entrywise roots equals the root of the product. Reversing every sign in a zero sum enforces the paper’s first positive sign convention.",
+      "definitions": "Section 1 defines orthostochasticity by entrywise squaring, §2 defines the Birkhoff polytope, and Definition 4 with the following paragraph gives the two families of signed conditions.",
+      "hypotheses": "A real five by five matrix has nonnegative entries and all row and column sums are one. Every distinct pair satisfies the row and column conditions with independent sign choices.",
+      "reviewer": "site-review-mkwy0oAZJzEc0HjzX0cdL1vkDfNTbZBGZlg00TTGGio",
+      "scope": "The affirmative order-five implication is the target. The paper records it as open in v1 and Proposition 6 supplies a negative result for orders six and higher. The fixed later TrureTuring result is an order-five negation.",
+      "source_statement": "Chen and Dey, arXiv:2001.10691v1, §3 Question 5, p. 4, applied at order five as singled out in the last paragraph of §5, p. 7."
+    },
+    "dependencies": "The frozen target imports Mathlib for real matrices, the orthogonal group, doubly stochastic membership, finite sums, and real square roots. The pinned TrureTuring module supplies the later disproof.",
+    "domains": "The matrix entries and sign values are real. All three indices run through five elements, with the two outer indices restricted to i < j and every summation index included.",
+    "nonvacuity": "The identity matrix is doubly stochastic and all its cross products for distinct rows and columns vanish. It has the identity as an orthogonal lift.",
+    "preparer": "site-publication-c387cc14aa4082bd20e630ece6a4123676bbe3ff",
+    "reviewer": "site-review-mkwy0oAZJzEc0HjzX0cdL1vkDfNTbZBGZlg00TTGGio",
+    "source_sha256": "1ddb1e51d87d9bddea0dd66693ff1294df94ac67f9fd373a8a802755d864fa9a",
+    "target_digest": "0afa745385d32b12f2c63b1f386261f7350e7c2c2beb9596b0593536e12a7966"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Justin Chen",
+      "Papri Dey"
+    ],
+    "locator": "§3, Question 5, p. 4 (cf. [7], Remark 3.4), restricted to n = 5 as stated in the last paragraph of §5, p. 7.",
+    "path": "README.md",
+    "prior_credit": "Justin Chen and Papri Dey state Question 5 and record the order-five case as open in §5. Their Proposition 6 handles orders at least six. TrureTuring later supplies a formal refutation of the order-five case in the fixed Lean declaration cited below.",
+    "revision": "c387cc14aa4082bd20e630ece6a4123676bbe3ff",
+    "sha256": "1ddb1e51d87d9bddea0dd66693ff1294df94ac67f9fd373a8a802755d864fa9a"
+  },
+  "source_digest": "1ddb1e51d87d9bddea0dd66693ff1294df94ac67f9fd373a8a802755d864fa9a",
+  "sources": {
+    "README.md": {
+      "sha256": "1ddb1e51d87d9bddea0dd66693ff1294df94ac67f9fd373a8a802755d864fa9a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The entrywise square of a real orthogonal matrix. -/\ndef ChenDeyNaiveFive.IsOrthostochastic {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∃ U ∈ Matrix.orthogonalGroup (Fin n) ℝ, A = Matrix.of (fun i j => U i j ^ 2)\n\n/-- The signed radical condition for a pair of columns. -/\ndef ChenDeyNaiveFive.ColumnNaive {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (i j : Fin n) : Prop :=\n  ∃ ε : Fin n → ℝ, (∀ k, ε k = 1 ∨ ε k = -1) ∧\n    ∑ k, ε k * Real.sqrt (A k i * A k j) = 0\n\n/-- The signed radical condition for a pair of rows. -/\ndef ChenDeyNaiveFive.RowNaive {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ)\n    (i j : Fin n) : Prop :=\n  ∃ ε : Fin n → ℝ, (∀ k, ε k = 1 ∨ ε k = -1) ∧\n    ∑ k, ε k * Real.sqrt (A i k * A j k) = 0\n\n/-- All row and column conditions, with local signs for each pair. -/\ndef ChenDeyNaiveFive.SatisfiesNaive {n : ℕ} (A : Matrix (Fin n) (Fin n) ℝ) : Prop :=\n  ∀ i j : Fin n, i < j →\n    ChenDeyNaiveFive.ColumnNaive A i j ∧ ChenDeyNaiveFive.RowNaive A i j\n\n/-- Chen–Dey, Question 5 at order five, stated in the affirmative. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : Matrix (Fin 5) (Fin 5) ℝ,\n    A ∈ doublyStochastic ℝ (Fin 5) →\n    ChenDeyNaiveFive.SatisfiesNaive A →\n    ChenDeyNaiveFive.IsOrthostochastic A\n",
+    "state": "preparing",
+    "target_digest": "0afa745385d32b12f2c63b1f386261f7350e7c2c2beb9596b0593536e12a7966"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "这个问题考察分别为各行对、各列对选取的正交符号，是否足以把给定的双随机矩阵表示为同一个正交矩阵的逐项平方。"
         }
       },
+      "review": {
+        "boundary_cases": "Zeros and the boundary of the Birkhoff polytope are allowed. A zero term works with either sign, and matrix equality tests diagonal entries as well as entries off the diagonal.",
+        "correspondence": {
+          "conclusion": "There exists one real orthogonal matrix U such that the square of every entry of U equals the corresponding entry of A.",
+          "correspondence": "Translate indices from 1–5 to Fin 5. On nonnegative inputs the product of the entrywise roots equals the root of the product. Reversing every sign in a zero sum enforces the paper’s first positive sign convention.",
+          "definitions": "Section 1 defines orthostochasticity by entrywise squaring, §2 defines the Birkhoff polytope, and Definition 4 with the following paragraph gives the two families of signed conditions.",
+          "hypotheses": "A real five by five matrix has nonnegative entries and all row and column sums are one. Every distinct pair satisfies the row and column conditions with independent sign choices.",
+          "reviewer": "site-review-mkwy0oAZJzEc0HjzX0cdL1vkDfNTbZBGZlg00TTGGio",
+          "scope": "The affirmative order-five implication is the target. The paper records it as open in v1 and Proposition 6 supplies a negative result for orders six and higher. The fixed later TrureTuring result is an order-five negation.",
+          "source_statement": "Chen and Dey, arXiv:2001.10691v1, §3 Question 5, p. 4, applied at order five as singled out in the last paragraph of §5, p. 7."
+        },
+        "dependencies": "The frozen target imports Mathlib for real matrices, the orthogonal group, doubly stochastic membership, finite sums, and real square roots. The pinned TrureTuring module supplies the later disproof.",
+        "domains": "The matrix entries and sign values are real. All three indices run through five elements, with the two outer indices restricted to i < j and every summation index included.",
+        "evidence": {
+          "audit_sha256": "ca7b66f42dbbce370a0c3f307b00b480df20cd898988304ab5f08a24944a3923",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aaf7fc3ad05908808b6943a035957a893e8c76c3ec5e08f5966f69d04c7676c1"
+        },
+        "nonvacuity": "The identity matrix is doubly stochastic and all its cross products for distinct rows and columns vanish. It has the identity as an orthogonal lift.",
+        "preparer": "site-publication-c387cc14aa4082bd20e630ece6a4123676bbe3ff",
+        "reviewer": "site-review-mkwy0oAZJzEc0HjzX0cdL1vkDfNTbZBGZlg00TTGGio",
+        "source_sha256": "1ddb1e51d87d9bddea0dd66693ff1294df94ac67f9fd373a8a802755d864fa9a",
+        "target_digest": "0afa745385d32b12f2c63b1f386261f7350e7c2c2beb9596b0593536e12a7966"
+      },
       "source": {
         "authors": [
           "Justin Chen",
@@ -35,7 +59,7 @@
         "revision": "c387cc14aa4082bd20e630ece6a4123676bbe3ff",
         "sha256": "1ddb1e51d87d9bddea0dd66693ff1294df94ac67f9fd373a8a802755d864fa9a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0afa745385d32b12f2c63b1f386261f7350e7c2c2beb9596b0593536e12a7966"
     }
   }
