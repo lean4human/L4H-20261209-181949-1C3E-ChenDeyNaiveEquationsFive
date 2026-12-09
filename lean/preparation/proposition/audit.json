@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The finite index range includes the first and last indices, and the ambient matrix type allows zero entries.",
+      "clause": "five-real-matrices",
+      "conclusion": "The final implication asks whether each matrix satisfying those two antecedents has an orthogonal lift.",
+      "definitions": "Matrix (Fin 5) (Fin 5) ℝ is the real 5 by 5 matrix type, with the one-based paper indices shifted by one.",
+      "dependencies": "The frozen target uses Mathlib matrices over the reals and restricts Question 5 to the order named in §5.",
+      "hypotheses": "The two antecedents are membership in the doubly stochastic set and the joint family of naive conditions.",
+      "nonvacuity": "The identity matrix is a member of this type and meets both antecedents, including every naive condition.",
+      "quantifiers": "The outer universal binder ranges over every real square matrix with both finite index sets of size five.",
+      "scope_and_credit": "The order-five restriction appears in Chen and Dey’s conclusion on p. 7 and fixes the affirmative side of their Question 5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonnegative entries may be zero, and permutation matrices lie on the boundary of the Birkhoff polytope.",
+      "clause": "birkhoff-membership",
+      "conclusion": "Membership supplies the domain of the sufficiency claim and ensures the signed radical inputs are nonnegative.",
+      "definitions": "The Mathlib doublyStochastic set expresses the linear inequalities and sums in the paper’s Birkhoff polytope.",
+      "dependencies": "The implementation uses Mathlib doublyStochastic directly, with Fin 5 supplying the row and column sums.",
+      "hypotheses": "Each real entry is nonnegative, each row sums to one, and each column also sums to one.",
+      "nonvacuity": "The identity has nonnegative entries and exactly one unit entry in each row and column.",
+      "quantifiers": "Doubly stochastic membership imposes nonnegativity on every entry and normalizes every row and column.",
+      "scope_and_credit": "The frozen definition of doubly stochastic agrees with the linear conditions in Chen and Dey §2, p. 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A product containing a zero entry contributes zero with either sign, including at the first index.",
+      "clause": "column-conditions",
+      "conclusion": "The signed column sum equals zero, matching the paper’s vanishing condition for the column polynomial.",
+      "definitions": "The common row index k forms the product A k i times A k j, and Real.sqrt is applied to that product.",
+      "dependencies": "The formula uses Mathlib real square roots and unrestricted finite sums over the five row indices.",
+      "hypotheses": "Both columns belong to the same doubly stochastic matrix, so their indexed entries and products are nonnegative.",
+      "nonvacuity": "For the identity and distinct columns, the entry products vanish for every k, so all signs can be one.",
+      "quantifiers": "For each ordered representative i < j, the column clause uses an existential vector with one sign for each k.",
+      "scope_and_credit": "Definition 4 and the paragraph preceding Question 5 identify the column condition. Reversing all signs makes the first sign positive as in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The chosen row pair includes endpoint rows and may contain zero products, where either sign is admissible.",
+      "clause": "row-conditions",
+      "conclusion": "The row sum vanishes with its own signs, corresponding to the row polynomial R_{i,j} in Definition 4.",
+      "definitions": "The common column index k gives the product A i k times A j k, with the square root enclosing the product.",
+      "dependencies": "RowNaive uses the transposed index pattern of ColumnNaive and the same real square root and finite sum.",
+      "hypotheses": "Rows i and j are distinct rows of the same doubly stochastic matrix and their entry products are nonnegative.",
+      "nonvacuity": "The identity supplies a row example because two distinct rows have disjoint supports and the sum is zero.",
+      "quantifiers": "For each representative i < j, the row clause quantifies over a new sign vector on all column indices k.",
+      "scope_and_credit": "Chen and Dey define the row equations by transposing indices on p. 3. The row condition remains required for every distinct pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Swapping the two indices preserves the real products. Diagonal pairs are outside the orthogonality tests.",
+      "clause": "independent-signs-for-all-pairs",
+      "conclusion": "The conjunction certifies every required row and column equation while allowing each certificate independent signs.",
+      "definitions": "ColumnNaive and RowNaive encode different local certificates and SatisfiesNaive requires both for each pair.",
+      "dependencies": "The order on Fin 5 and the two target predicates suffice to express the simultaneous local hypotheses.",
+      "hypotheses": "With Fin 5, the premise i < j selects ten pair representatives and requires twenty local equalities in total.",
+      "nonvacuity": "The identity realizes every pair of local conditions at once, with unit signs on its zero cross products.",
+      "quantifiers": "The universal pair quantifiers enclose a conjunction of two predicates, each with its own existential sign binder.",
+      "scope_and_credit": "Definition 4 and Question 5 test both families and expressly distinguish local pairwise sign choices from a global lift.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Entrywise equality includes diagonal and zero entries. Orthogonal group membership admits either determinant sign.",
+      "clause": "single-orthogonal-lift",
+      "conclusion": "Matrix equality requires a single U whose ordinary square at each entry gives the corresponding entry of A.",
+      "definitions": "Orthostochasticity is entrywise squaring of one member of the real orthogonal group, as expressed by Matrix.of.",
+      "dependencies": "The frozen definition uses Mathlib’s real orthogonal group and equality between matrices with the same index sets.",
+      "hypotheses": "The conclusion is demanded for a matrix meeting both the Birkhoff condition and all local signed tests.",
+      "nonvacuity": "The identity is both an admissible A and its own orthogonal lift, exhibiting a case where the conclusion holds.",
+      "quantifiers": "After choosing an admissible A, the existential quantifier for U precedes the entrywise equalities for every i and j.",
+      "scope_and_credit": "Section 1 defines the lift and Question 5 asks for its existence. The later fixed TrureTuring theorem settles the order-five case by negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aaf7fc3ad05908808b6943a035957a893e8c76c3ec5e08f5966f69d04c7676c1",
+  "repository": "lean4human/L4H-20261209-181949-1C3E-ChenDeyNaiveEquationsFive",
+  "reviewer_operation": "site-review-mkwy0oAZJzEc0HjzX0cdL1vkDfNTbZBGZlg00TTGGio",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean target cover the order-five specialization named in the conclusion of the paper. The six clauses cover the full matrix domain, Birkhoff membership, both families of signed equations, their universal pair quantifiers and independent local witnesses, and the existence of one global orthogonal lift with entrywise equality. Definition 4 and the equivalence before Question 5 justify the signed formulation on the entire nonnegative Birkhoff polytope. The paper establishes necessity before Question 5: an orthogonal lift gives local signs from the products of the corresponding entry signs. The target therefore registers the affirmative sufficiency proposition, and the later order-five refutation is credited separately.",
+  "source_digest": "1ddb1e51d87d9bddea0dd66693ff1294df94ac67f9fd373a8a802755d864fa9a",
+  "target_id": "proposition"
+}
